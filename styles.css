@@ -116,7 +116,7 @@ main { min-height: 60vh; }
    Sizes are scaled with --u (1 Figma px at 1920 wide) and clamped for small screens.
    ===================================================================== */
 /* hero: photo 892 tall, logo 240 wide in the centre, texts at 53% (left 198, right 75%+29), Shop now at 58%/68% */
-.hh { position: relative; height: max(620px, calc(892 * var(--u))); color: var(--white); overflow: hidden; background: #3a3f44 50% 100% / cover no-repeat; }
+.hh { position: relative; height: max(620px, calc(892 * var(--u))); color: var(--white); overflow: hidden; background: #3a3f44 50% 87% / cover no-repeat; }
 /* logo box 188×143 cropped from the full logo (no "ESSENTIAL"), centred, top at y=302 of the photo; Shop now at y=599 */
 .hh__logo { position: absolute; left: 50%; top: calc(302 * var(--u)); width: max(130px, calc(188 * var(--u))); aspect-ratio: 188 / 143; transform: translateX(-50%); overflow: hidden; }
 .hh__logo img { position: absolute; width: 127.88%; height: 159.44%; left: -13.94%; top: -28.67%; max-width: none; }
@@ -124,13 +124,12 @@ main { min-height: 60vh; }
 .hh__p { margin: max(12px, calc(20 * var(--u))) 0 0; font-size: clamp(14px, calc(16 * var(--u)), 16px); font-weight: 400; line-height: 1.2; }
 .hh__shop { font-size: clamp(14px, calc(16 * var(--u)), 16px); font-weight: 500; line-height: 1.1; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
 .hh__shop:hover { opacity: .7; }
-/* photo shade: 15% on desktop and tablet; on phones a soft gradient (see below) */
+/* photo shade: 15% everywhere */
 .hh::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.15); pointer-events: none; }
 .hh__logo, .hh__l, .hh__r, .hh__shop { z-index: 1; }
 /* phones (Figma mobile mockup, Nov 22): small logo at the top on the MENU / BAG row,
-   gradient shade — light at the top, darker at the bottom so the texts read over the white sofa */
+   same 15% shade as desktop */
 @media (max-width: 599px) {
-  .hh::before { background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.3) 45%, rgba(0,0,0,.45)); }
   .hh .hh__logo { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 120px; margin: 0; }
 }
 @media (min-width: 900px) {
