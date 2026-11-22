@@ -153,6 +153,12 @@ main { min-height: 60vh; }
   @media (min-width: 600px) { .hh__p { max-width: calc(100% * 11 / 12); } }
   .hh__shop { order: 4; align-self: flex-start; margin-top: 30px; font-size: 16px; }
 }
+/* tablets: logo on the MENU / BAG row like on phones (never over the faces, also on short landscape screens);
+   photo slightly bigger and raised, so the couple sits higher in the frame, above the texts */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hh { background-size: auto 112%; background-position: 49% 100%; }
+  .hh .hh__logo { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); width: 140px; margin: 0; }
+}
 
 /* shared section head: 46px bold caps title + underlined "Shop now" on the right */
 .hhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 var(--side); }
