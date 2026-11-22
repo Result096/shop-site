@@ -116,7 +116,7 @@ main { min-height: 60vh; }
    Sizes are scaled with --u (1 Figma px at 1920 wide) and clamped for small screens.
    ===================================================================== */
 /* hero: photo 892 tall, logo 240 wide in the centre, texts at 53% (left 198, right 75%+29), Shop now at 58%/68% */
-.hh { position: relative; height: max(620px, calc(892 * var(--u))); color: var(--white); overflow: hidden; background: #3a3f44 50% 0 / cover no-repeat; }
+.hh { position: relative; height: max(620px, calc(892 * var(--u))); color: var(--white); overflow: hidden; background: #3a3f44 50% 100% / cover no-repeat; }
 /* logo box 188×143 cropped from the full logo (no "ESSENTIAL"), centred, top at y=302 of the photo; Shop now at y=599 */
 .hh__logo { position: absolute; left: 50%; top: calc(302 * var(--u)); width: max(130px, calc(188 * var(--u))); aspect-ratio: 188 / 143; transform: translateX(-50%); overflow: hidden; }
 .hh__logo img { position: absolute; width: 127.88%; height: 159.44%; left: -13.94%; top: -28.67%; max-width: none; }
@@ -131,9 +131,13 @@ main { min-height: 60vh; }
 }@media (max-width: 899px) {
   /* phones: logo stays centred, texts stack at the bottom over a soft shade */
   /* padding-top = space taken by MENU / BAG, so the logo centres between the navigation and the texts */
-  .hh { height: max(600px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: flex-end; padding: 52px 20px 66px; background-position: 69% 0; }
+  /* Figma mobile mockup (Nov 22): couple in the frame, woman at the left; photo slightly darker
+     (lighter at the top, darker at the bottom) so the white texts read over the white sofa */
+  .hh { height: max(600px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: flex-end; padding: 52px 20px 66px; background-position: 49% 100%; }
+  .hh::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.3) 45%, rgba(0,0,0,.45)); pointer-events: none; }
   .hh > *:not(.hh__logo), .hh__l > * { position: relative; z-index: 1; }
-  .hh__logo { position: relative; left: auto; top: auto; transform: none; width: 172px; flex: none; align-self: center; margin: auto 0; }
+  /* logo: small, centred at the top, on the MENU / BAG row */
+  .hh__logo { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 120px; z-index: 1; margin: 0; }
   .hh__l { display: contents; }
   .hh__l .hh__t { order: 1; font-size: 20px; }
   .hh__r { order: 2; margin-top: 4px; font-size: 20px; }
@@ -228,7 +232,7 @@ main { min-height: 60vh; }
 /* closing photo: full width, 892 tall, cropped from the top */
 
 /* closing photo: full width, 892 tall at 1920, cropped from the top */
-.hp { height: max(420px, calc(892 * var(--u))); background: #3a3f44 50% 0 / cover no-repeat; }
+.hp { height: max(420px, calc(892 * var(--u))); background: #3a3f44 50% 100% / cover no-repeat; }
 @media (max-width: 899px) { .hp { height: 520px; background-position: 69% 0; } }
 
 /* ---------- pre-order page: photo first screen with the page title, then white info ---------- */

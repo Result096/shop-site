@@ -16,7 +16,7 @@ const SHOP = {
   instagram: "",            // ник без @, например "monacokg"
   tiktok: "",               // ник без @
 
-  heroImage: "images/hero.jpg", // фото первого экрана
+  heroImage: "images/hero-cliff.jpg", // фото первого экрана
   aboutImage: "",           // большое фото первого экрана страницы «О бренде»
   aboutImages: [],          // 2 фото между блоками «О бренде»: после Our vision и после A universal language
   closingImage: "images/hero.jpg", // большое фото внизу главной, перед подвалом
