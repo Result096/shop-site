@@ -124,6 +124,15 @@ main { min-height: 60vh; }
 .hh__p { margin: max(12px, calc(20 * var(--u))) 0 0; font-size: clamp(14px, calc(16 * var(--u)), 16px); font-weight: 400; line-height: 1.2; }
 .hh__shop { font-size: clamp(14px, calc(16 * var(--u)), 16px); font-weight: 500; line-height: 1.1; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
 .hh__shop:hover { opacity: .7; }
+/* photo shade: 15% on desktop and tablet; on phones a soft gradient (see below) */
+.hh::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.15); pointer-events: none; }
+.hh__logo, .hh__l, .hh__r, .hh__shop { z-index: 1; }
+/* phones (Figma mobile mockup, Nov 22): small logo at the top on the MENU / BAG row,
+   gradient shade — light at the top, darker at the bottom so the texts read over the white sofa */
+@media (max-width: 599px) {
+  .hh::before { background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.3) 45%, rgba(0,0,0,.45)); }
+  .hh .hh__logo { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 120px; margin: 0; }
+}
 @media (min-width: 900px) {
   .hh__l { position: absolute; left: calc(195 * var(--u)); top: calc(410 * var(--u)); width: max(320px, calc(445 * var(--u))); }
   .hh__r { position: absolute; right: calc(195 * var(--u)); top: calc(414 * var(--u)); }
@@ -134,10 +143,9 @@ main { min-height: 60vh; }
   /* Figma mobile mockup (Nov 22): couple in the frame, woman at the left; photo slightly darker
      (lighter at the top, darker at the bottom) so the white texts read over the white sofa */
   .hh { height: max(600px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: flex-end; padding: 52px 20px 66px; background-position: 49% 100%; }
-  .hh::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.3) 45%, rgba(0,0,0,.45)); pointer-events: none; }
   .hh > *:not(.hh__logo), .hh__l > * { position: relative; z-index: 1; }
-  /* logo: small, centred at the top, on the MENU / BAG row */
-  .hh__logo { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 120px; z-index: 1; margin: 0; }
+  /* tablets: logo centred between the navigation and the texts (unchanged) */
+  .hh__logo { position: relative; left: auto; top: auto; transform: none; width: 172px; flex: none; align-self: center; margin: auto 0; z-index: 1; }
   .hh__l { display: contents; }
   .hh__l .hh__t { order: 1; font-size: 20px; }
   .hh__r { order: 2; margin-top: 4px; font-size: 20px; }
