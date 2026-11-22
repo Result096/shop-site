@@ -231,6 +231,7 @@
         </div>
       </div>
     </section>
+    ${canOrder ? `<div class="buybar" id="buybar"><span class="buybar__price">${esc(price(p))}</span><button class="buybar__add" id="buybar-add">${esc(t("add_to_bag"))}</button></div>` : ""}
     <section class="also">
       <div class="hhead"><h2 class="hhead__t">${esc(t("also_like"))}</h2></div>
       <div class="also__grid">${more.map(card).join("")}</div>
@@ -479,6 +480,7 @@
 
     // "Back" goes to the previous page (falls back to the catalogue when opened directly)
     document.querySelectorAll("[data-back]").forEach((a) => (a.onclick = (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
+    document.body.style.paddingBottom = ""; // set again by the product page's bottom bar
     if (page === "product") bindProduct();
     if (page === "bag") bindBag();
     if (page === "contact") {
@@ -519,6 +521,22 @@
       bagAdd(p.id, color, size);
       added.hidden = false;
     };
+
+    // Phone / tablet: bottom bar with price + Add to bag, shown while the real button is off screen.
+    // Without a size it scrolls up to the sizes and shows the hint.
+    const bar = document.getElementById("buybar");
+    const main = document.getElementById("add-to-bag");
+    if (bar && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => bar.classList.toggle("is-on", !e.isIntersecting));
+      io.observe(main);
+      // room at the page bottom so the bar never hides the footer's last line
+      if (matchMedia("(max-width: 959px)").matches) document.body.style.paddingBottom = bar.offsetHeight + "px";
+      window.addEventListener("hashchange", () => io.disconnect(), { once: true });
+      document.getElementById("buybar-add").onclick = () => {
+        main.click();
+        (size ? added : document.getElementById("size-err").closest(".opt")).scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    }
   }
 
   // Bag page: change quantity / remove, then send one pre-order for everything in the bag
