@@ -33,8 +33,10 @@
     bagSet(items);
   }
 
+  // all photos of a product: item shots first, then photos on a model
+  const pics = (p) => [...(p.images || []), ...(p.model || [])];
   function media(p, i = 0, cls = "") {
-    const src = p.images && p.images[i];
+    const src = pics(p)[i];
     if (src) return `<img class="${cls}" src="${esc(src)}" alt="${esc(L(p.name))}" loading="lazy">`;
     return `<div class="ph ${cls}"><span>${esc(L(p.name).replace(/[\[\]]/g, ""))}</span></div>`;
   }
@@ -47,7 +49,7 @@
       .join("")}</div>`;
   }
   function card(p) {
-    const second = p.images && p.images[1] ? media(p, 1, "card__alt") : "";
+    const second = pics(p)[1] ? media(p, 1, "card__alt") : "";
     // name → short description (2 lines) → colours → price → Pre-order link at the very bottom
     return `<a class="card" href="${href("product/" + p.id)}">
       <div class="card__media">${media(p, 0)}${second}</div>
@@ -139,9 +141,16 @@
   // New collection (6 tiles) → Category (Men / Women) → info strip 01/02/03 → closing photo → shared footer.
   const bg = (src) => (src ? ` style="background-image:url('${esc(src)}')"` : "");
   pages.home = () => {
-    const items = PRODUCTS.slice().sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)).slice(0, 6);
-    const tiles = items.map((p) => `<a class="tile" href="${href("product/" + p.id)}">
-        <div class="tile__media">${media(p, 0)}</div>
+    // New collection: item photo, then the same item on a model, then two items, then on a model…
+    // (a model photo follows the 1st, 3rd, 4th… new product when it has one; 6 tiles in total)
+    const feat = PRODUCTS.filter((p) => p.isNew);
+    const seq = [];
+    feat.forEach((p, i) => {
+      if (seq.length < 6) seq.push([p, media(p, 0)]);
+      if (seq.length < 6 && i % 3 !== 1 && p.model && p.model.length) seq.push([p, photoOr(p.model[0], L(p.name))]);
+    });
+    const tiles = seq.map(([p, img]) => `<a class="tile" href="${href("product/" + p.id)}">
+        <div class="tile__media">${img}</div>
         <span class="tile__cap"><span>${esc(L(p.name))}</span><span>${esc(price(p))}</span></span></a>`).join("");
     const cats = ["men", "women"].map((g) => `<a class="hc__tile hc__tile--${g}" href="${href("shop?g=" + g)}">
         ${SHOP.genderImages[g] ? `<img src="${esc(SHOP.genderImages[g])}" alt="" loading="lazy">` : ""}
@@ -192,7 +201,7 @@
   pages.product = ([id]) => {
     const p = byId(id);
     if (!p) return pages.notfound();
-    const imgs = p.images && p.images.length ? p.images.map((_, i) => media(p, i)) : [media(p, 0), `<div class="ph"></div>`, `<div class="ph"></div>`, `<div class="ph"></div>`];
+    const imgs = pics(p).length ? pics(p).map((_, i) => media(p, i)) : [media(p, 0), `<div class="ph"></div>`, `<div class="ph"></div>`, `<div class="ph"></div>`];
     const more = PRODUCTS.filter((x) => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 4);
     const canOrder = p.status === "preorder";
     return `
